@@ -4,6 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CTRL ALT REPEAT | Live Band for Weddings, Festivals, Pubs and Events</title>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+<script>
+  // ============================================================
+  // LIVE UPDATES. Paste the web address of your Google script
+  // between the quotes. The page then loads your confirmed gigs
+  // and your Drive photos straight from Google every time it opens.
+  // ============================================================
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysf8EQPDo2SjHkyjvGdUgMJTUVmPcwN9PRnadWlClSo0prfh3iS9iPpHYz-vLDRXCy/exec';
+
+  // FAST HERO PHOTO. This runs before the rest of the page downloads, so the hero photo can show up
+  // together with the hero text instead of seconds later:
+  //  - it asks the Google script for the latest gigs and photos straight away;
+  //  - it starts downloading the first hero photo at once, from the list saved on the last visit
+  //    (or as soon as the Google script answers, on a first visit);
+  //  - Drive photos are fetched at screen size rather than as the full-size original.
+  // The hero text waits (at most HERO_MAX_WAIT ms) so it can fade in together with the photo.
+  var HERO_MAX_WAIT = 1800;
+  (function () {
+    var E = window.__early = { cb: null };
+    var docEl = document.documentElement;
+    docEl.className += ' hero-wait';
+    E.reveal = function () { docEl.className = docEl.className.replace(/\s*hero-wait/g, ''); };
+    setTimeout(E.reveal, HERO_MAX_WAIT);
+
+    // Drive links are turned into a direct, screen-sized photo link (much smaller and quicker than the original).
+    var px = 1600;
+    try {
+      var sw = Math.max(screen.width || 0, screen.height || 0) * (window.devicePixelRatio || 1);
+      px = Math.max(800, Math.min(2560, Math.ceil(sw / 400) * 400));
+    } catch (e) {}
+    window.heroPhotoUrl = function (u) {
+      var m = /drive\.google\.com\/(?:file\/d\/|.*[?&]id=)([\w-]{10,})/.exec(u || '') || /googleusercontent\.com\/d\/([\w-]{10,})/.exec(u || '');
+      return m ? 'https://lh3.googleusercontent.com/d/' + m[1] + '=w' + px : u;
+    };
+    E.warm = function (list) {
+      if (!list || !list.length || E.warmed === list[0]) { return; }
+      E.warmed = list[0];
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = window.heroPhotoUrl(list[0]);
+    };
+    try {
+      var saved = JSON.parse(localStorage.getItem('car-hero-photos') || 'null');
+      if (saved && saved.length) { E.saved = saved; E.warm(saved); }
+    } catch (e) {}
+    if (!SCRIPT_URL) { E.done = true; return; }
+    function finish() { E.done = true; if (E.cb) { E.cb(); } }
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', SCRIPT_URL);
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            E.data = JSON.parse(xhr.responseText);
+            if (E.data && E.data.photos) { E.warm(E.data.photos); }
+          } catch (e) {}
+        }
+        finish();
+      };
+      xhr.onerror = finish;
+      xhr.send();
+    } catch (e) { finish(); }
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inconsolata:wght@400..700&family=Roboto:wght@400..900&family=Anton&display=swap">
@@ -94,6 +160,9 @@
   .hero-slides, .hero-shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
   .hero-slide { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 1.6s ease-in-out; }
   .hero-slide.on { opacity: 1; }
+  .hero-slide.first { transition-duration: 0.6s; }
+  .hero-wrap .hero { transition: opacity 0.6s ease; }
+  .hero-wait .hero-wrap .hero { opacity: 0; }
   .hero-wrap .hero { position: relative; }
 
   /* Cards (events and media) */
@@ -562,12 +631,7 @@
   var HERO_IMAGES = [];
   /*HERO_END*/
 
-  // ============================================================
-  // LIVE UPDATES. Paste the web address of your Google script
-  // between the quotes. The page then loads your confirmed gigs
-  // and your Drive photos straight from Google every time it opens.
-  // ============================================================
-  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysf8EQPDo2SjHkyjvGdUgMJTUVmPcwN9PRnadWlClSo0prfh3iS9iPpHYz-vLDRXCy/exec';
+  // LIVE UPDATES: the Google script address (SCRIPT_URL) is set near the top of this file.
 
   var DAYS_ABBR =['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var DAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -784,28 +848,34 @@
   window.addEventListener('resize', function () { clearTimeout(heroResizeT); heroResizeT = setTimeout(heroRefresh, 150); });
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(heroRefresh); }
   // Load a photo so it can be measured; if the host refuses that, load it plainly (it then uses the safe fade).
+  // The screen-sized Drive link is tried first; if that fails, the original link is used.
   function loadHeroPhoto(url, done) {
-    var a = new Image();
-    a.crossOrigin = 'anonymous';
-    a.onload = function () { done(a); };
-    a.onerror = function () {
-      var b = new Image();
-      b.onload = function () { done(b); };
-      b.onerror = function () { done(null); };
-      b.src = url;
-    };
-    a.src = url;
+    var fast = window.heroPhotoUrl ? window.heroPhotoUrl(url) : url;
+    var tries = [[fast, true], [fast, false]];
+    if (fast !== url) { tries.push([url, true], [url, false]); }
+    function attempt(k) {
+      if (k >= tries.length) { done(null); return; }
+      var img = new Image();
+      if (tries[k][1]) { img.crossOrigin = 'anonymous'; }
+      img.onload = function () { done(img, tries[k][0]); };
+      img.onerror = function () { attempt(k + 1); };
+      img.src = tries[k][0];
+    }
+    attempt(0);
   }
 
   // Rotate the hero photos: a slow cross-fade, one photo at a time.
   // Each photo is checked as it loads; any that fail to load are skipped.
-  var heroTimer = null;
+  var heroTimer = null, heroShown = null;
+  function heroReveal() { if (window.__early) { window.__early.reveal(); } }
   function startHero(list) {
-    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-    var box = $('hero-slides');
-    while (box.firstChild) { box.removeChild(box.firstChild); }
-    heroSlides = [];
     if (!list || !list.length) { return; }
+    var key = list.join('\n');
+    if (key === heroShown) { return; }          // this exact set of photos is already showing
+    heroShown = key;
+    var box = $('hero-slides');
+    var old = [];
+    for (var c = 0; c < box.childNodes.length; c++) { old.push(box.childNodes[c]); }
     var slides = [];
     var current = 0;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -814,12 +884,18 @@
 
     function next(i) {
       if (i >= list.length) { return; }
-      loadHeroPhoto(list[i], function (img) {
+      loadHeroPhoto(list[i], function (img, used) {
         if (startHero.run !== run) { return; }   // a newer photo list has replaced this one
-        if (!img) { next(i + 1); return; }
+        if (!img) { if (!slides.length && i + 1 >= list.length) { heroReveal(); } next(i + 1); return; }
+        if (!slides.length) {
+          // first new photo is ready: swap out the old slideshow (if any) in one go
+          if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+          for (var o = 0; o < old.length; o++) { if (old[o].parentNode) { box.removeChild(old[o]); } }
+          heroSlides = [];
+        }
         var s = document.createElement('div');
         s.className = 'hero-slide';
-        s.style.backgroundImage = 'url("' + encodeURI(list[i]) + '")';
+        s.style.backgroundImage = 'url("' + encodeURI(used) + '")';
         var d = document.createElement('div');
         d.className = 'hero-dim';
         s.appendChild(d);
@@ -830,7 +906,13 @@
         for (var q = 0; q < heroSlides.length; q++) { window.__heroDbg.push(heroSlides[q].info); }
         box.appendChild(s);
         slides.push(s);
-        if (slides.length === 1) { s.className = 'hero-slide on'; }
+        if (slides.length === 1) {
+          s.className = 'hero-slide first';
+          void s.offsetWidth;                    // let the browser see it at opacity 0 first, so it fades in
+          s.className = 'hero-slide first on';
+          heroReveal();                          // the hero text fades in together with the photo
+          setTimeout(function () { s.className = s.className.replace(' first', ''); }, 700);
+        }
         if (slides.length === 2 && !reduced) {
           heroTimer = setInterval(function () {
             slides[current].className = 'hero-slide';
@@ -952,24 +1034,25 @@
   }
 
   // Ask the Google script for the latest gigs and photos.
+  // The request itself was started at the top of the page (see FAST HERO PHOTO) so it is ready sooner.
   function loadLive() {
-    if (!SCRIPT_URL) { return; }
-    try {
-      var xhr = new XMLHttpRequest();
-      xhr.open('GET', SCRIPT_URL);
-      xhr.onload = function () {
-        if (xhr.status < 200 || xhr.status >= 300) { return; }
-        var d;
-        try { d = JSON.parse(xhr.responseText); } catch (e) { return; }
-        if (d && d.gigs && d.gigs.length !== undefined) {
-          GIG_DATA = { updated: d.updated, gigs: d.gigs };
-          render();
-        }
-        if (d && d.photos && d.photos.length) { startHero(d.photos); }
-        if (d && d.reviews && d.reviews.length !== undefined) { renderReviews(d.reviews); }
-      };
-      xhr.send();
-    } catch (e) { /* the built-in data stays on screen */ }
+    var E = window.__early;
+    if (!E) { return; }
+    if (E.saved) { startHero(E.saved); }        // photos from the last visit show straight away
+    function use() {
+      var d = E.data;
+      if (!d) { if (!E.saved) { heroReveal(); } return; }   // the built-in data stays on screen
+      if (d.gigs && d.gigs.length !== undefined) {
+        GIG_DATA = { updated: d.updated, gigs: d.gigs };
+        render();
+      }
+      if (d.photos && d.photos.length) {
+        try { localStorage.setItem('car-hero-photos', JSON.stringify(d.photos)); } catch (e) {}
+        startHero(d.photos);
+      } else if (!E.saved) { heroReveal(); }
+      if (d.reviews && d.reviews.length !== undefined) { renderReviews(d.reviews); }
+    }
+    if (E.done) { use(); } else { E.cb = use; }
   }
 
   // Contact form: sends the enquiry to the band's email through the Google script.
