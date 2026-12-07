@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CTRL ALT REPEAT | Live Band for Weddings, Festivals, Pubs and Events</title>
+<link rel="preload" as="image" href="images/hero-first.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
@@ -21,6 +22,8 @@
   //  - it starts downloading the first hero photo at once, from the list saved on the last visit
   //    (or as soon as the Google script answers, on a first visit);
   //  - Drive photos are fetched at screen size rather than as the full-size original.
+  //  - a small photo stored with the website (images/hero-first.jpg) shows straight away, and the
+  //    Google photos take over from it as soon as the first one has downloaded.
   // The hero text waits (at most HERO_MAX_WAIT ms) so it can fade in together with the photo.
   var HERO_MAX_WAIT = 1800;
   (function () {
@@ -29,6 +32,9 @@
     docEl.className += ' hero-wait';
     E.reveal = function () { docEl.className = docEl.className.replace(/\s*hero-wait/g, ''); };
     setTimeout(E.reveal, HERO_MAX_WAIT);
+    var first = new Image();
+    first.onload = first.onerror = E.reveal;
+    first.src = 'images/hero-first.jpg';
 
     // Drive links are turned into a direct, screen-sized photo link (much smaller and quicker than the original).
     var px = 1600;
@@ -389,7 +395,7 @@
 
   <!-- NEXT LIVE DATE (photos rotate behind it) -->
   <div class="hero-wrap">
-  <div class="hero-slides" id="hero-slides" aria-hidden="true"></div>
+  <div class="hero-slides" id="hero-slides" aria-hidden="true"><div class="hero-slide on" style="background-image: url('images/hero-first.jpg');"><div class="hero-dim"></div></div></div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero">
     <h1 class="big-date serif display" id="date-big">&nbsp;</h1>
@@ -890,7 +896,8 @@
         if (!slides.length) {
           // first new photo is ready: swap out the old slideshow (if any) in one go
           if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-          for (var o = 0; o < old.length; o++) { if (old[o].parentNode) { box.removeChild(old[o]); } }
+          // the new photo fades in on top, then the old ones are taken away
+          setTimeout(function () { for (var o = 0; o < old.length; o++) { if (old[o].parentNode) { box.removeChild(old[o]); } } }, 700);
           heroSlides = [];
         }
         var s = document.createElement('div');
