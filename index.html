@@ -872,6 +872,9 @@
 
   // Rotate the hero photos: a slow cross-fade, one photo at a time.
   // Each photo is checked as it loads; any that fail to load are skipped.
+  // The photo stored with the website stays on screen for at least this long (ms after the page opens)
+  // before the first Google photo slowly fades in over it.
+  var HERO_FIRST_HOLD = 6000;
   var heroTimer = null, heroShown = null;
   function heroReveal() { if (window.__early) { window.__early.reveal(); } }
   function startHero(list) {
@@ -892,12 +895,23 @@
       if (i >= list.length) { return; }
       loadHeroPhoto(list[i], function (img, used) {
         if (startHero.run !== run) { return; }   // a newer photo list has replaced this one
+        var hold = HERO_FIRST_HOLD - (window.performance && performance.now ? performance.now() : HERO_FIRST_HOLD);
+        if (img && !slides.length && old.length && hold > 0) {
+          // keep the stored photo up for a few seconds before the first Google photo replaces it
+          setTimeout(function () { show(i, img, used); }, hold);
+          return;
+        }
+        show(i, img, used);
+      });
+    }
+    function show(i, img, used) {
+        if (startHero.run !== run) { return; }
         if (!img) { if (!slides.length && i + 1 >= list.length) { heroReveal(); } next(i + 1); return; }
         if (!slides.length) {
           // first new photo is ready: swap out the old slideshow (if any) in one go
           if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
           // the new photo fades in on top, then the old ones are taken away
-          setTimeout(function () { for (var o = 0; o < old.length; o++) { if (old[o].parentNode) { box.removeChild(old[o]); } } }, 700);
+          setTimeout(function () { for (var o = 0; o < old.length; o++) { if (old[o].parentNode) { box.removeChild(old[o]); } } }, old.length ? 1700 : 700);
           heroSlides = [];
         }
         var s = document.createElement('div');
@@ -914,9 +928,11 @@
         box.appendChild(s);
         slides.push(s);
         if (slides.length === 1) {
-          s.className = 'hero-slide first';
+          // a quick fade when nothing is showing yet, the usual slow cross-fade over a photo already showing
+          var quick = old.length ? '' : ' first';
+          s.className = 'hero-slide' + quick;
           void s.offsetWidth;                    // let the browser see it at opacity 0 first, so it fades in
-          s.className = 'hero-slide first on';
+          s.className = 'hero-slide' + quick + ' on';
           heroReveal();                          // the hero text fades in together with the photo
           setTimeout(function () { s.className = s.className.replace(' first', ''); }, 700);
         }
@@ -928,7 +944,6 @@
           }, 6000);
         }
         if (!reduced || slides.length < 1) { next(i + 1); }
-      });
     }
     next(0);
   }
