@@ -933,6 +933,8 @@
           s.className = 'hero-slide' + quick;
           void s.offsetWidth;                    // let the browser see it at opacity 0 first, so it fades in
           s.className = 'hero-slide' + quick + ' on';
+          // the photo already showing fades out at the same time, exactly like the slideshow's own cross-fade
+          for (var f = 0; f < old.length; f++) { if (old[f].className) { old[f].className = 'hero-slide'; } }
           heroReveal();                          // the hero text fades in together with the photo
           setTimeout(function () { s.className = s.className.replace(' first', ''); }, 700);
         }
