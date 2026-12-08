@@ -56,9 +56,15 @@
     try {
       var saved = JSON.parse(localStorage.getItem('car-hero-photos') || 'null');
       if (saved && saved.length) { E.saved = saved; E.warm(saved); }
+      var gigs = JSON.parse(localStorage.getItem('car-gigs') || 'null');
+      if (gigs && gigs.gigs) { E.savedGigs = gigs; }
     } catch (e) {}
+    // The start time in the hero stays hidden until the spreadsheet's gigs have arrived, so it never shows
+    // an out-of-date time first. Not needed when the gigs from the last visit are saved in the browser.
+    E.timeReady = function () { docEl.className = docEl.className.replace(/\s*time-wait/g, ''); };
+    if (!E.savedGigs && SCRIPT_URL) { docEl.className += ' time-wait'; setTimeout(E.timeReady, 5000); }
     if (!SCRIPT_URL) { E.done = true; return; }
-    function finish() { E.done = true; if (E.cb) { E.cb(); } }
+    function finish() { E.done = true; if (E.cb) { E.cb(); } E.timeReady(); }
     try {
       var xhr = new XMLHttpRequest();
       xhr.open('GET', SCRIPT_URL);
@@ -169,6 +175,8 @@
   .hero-slide.first { transition-duration: 0.6s; }
   .hero-wrap .hero { transition: opacity 0.6s ease; }
   .hero-wait .hero-wrap .hero { opacity: 0; }
+  .time-wrap { transition: opacity 0.4s ease; }
+  .time-wait .time-wrap { opacity: 0; }
   .hero-wrap .hero { position: relative; }
 
   /* Cards (events and media) */
@@ -399,7 +407,7 @@
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero">
     <h1 class="big-date serif display" id="date-big">&nbsp;</h1>
-    <div class="sub" id="hero-sub"><span id="date-long">See us at our next gig!</span> &middot; <span id="time-text"></span></div>
+    <div class="sub" id="hero-sub"><span id="date-long">See us at our next gig!</span><span class="time-wrap"> &middot; <span id="time-text"></span></span></div>
     <h2 class="venue serif" id="venue"></h2>
     <div class="meta" id="hero-meta"><span id="address"></span><span id="address-sep"> &middot; </span>Free entry</div>
     <div class="btns" id="hero-btns">
@@ -1062,12 +1070,14 @@
   function loadLive() {
     var E = window.__early;
     if (!E) { return; }
+    if (E.savedGigs) { GIG_DATA = E.savedGigs; render(); }   // gigs from the last visit show straight away
     if (E.saved) { startHero(E.saved); }        // photos from the last visit show straight away
     function use() {
       var d = E.data;
       if (!d) { if (!E.saved) { heroReveal(); } return; }   // the built-in data stays on screen
       if (d.gigs && d.gigs.length !== undefined) {
         GIG_DATA = { updated: d.updated, gigs: d.gigs };
+        try { localStorage.setItem('car-gigs', JSON.stringify(GIG_DATA)); } catch (e) {}
         render();
       }
       if (d.photos && d.photos.length) {
