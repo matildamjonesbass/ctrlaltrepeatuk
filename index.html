@@ -398,6 +398,14 @@
   @media (min-width: 901px) { .occ-about { -webkit-flex-basis: 25%; flex-basis: 25%; width: 25%; margin-right: 3%; } }
   .occ-grid { grid-gap: 8px; grid-gap: clamp(8px, 1.2vw, 18px); }
   .occ-card { padding: 8px; padding: clamp(8px, 1vw, 14px); }
+  /* Encore badge: centred between the testimonials and the footer, slightly dimmed until hovered */
+  .encore-badge { padding: 40px 0 48px; padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 4.5vw, 64px); text-align: center; line-height: 0; }
+  #reviews + .encore-badge { padding-top: 0; }
+  .encore-badge a { display: inline-block; opacity: 0.85; -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease; transition: opacity 0.25s ease, transform 0.25s ease; }
+  .encore-badge a:hover, .encore-badge a:focus-visible { opacity: 1; -webkit-transform: translateY(-2px); transform: translateY(-2px); }
+  .encore-badge img { display: block; }
+  @media (max-width: 560px) { .encore-badge img { width: 80px !important; height: 80px !important; } }
+  #reviews { padding-bottom: 48px; padding-bottom: clamp(36px, 4.5vw, 64px); }
 </style>
 </head>
 <body>
@@ -615,6 +623,11 @@
       <button type="button" class="rev-arrow rev-next" id="rev-next" aria-label="Next testimonial"></button>
     </div>
     <div class="rev-dots" id="rev-dots"></div>
+  </div>
+
+  <!-- ENCORE BADGE -->
+  <div class="encore-badge">
+    <!--Encore Button Generated 11th December 2026 at 9:32pm; Copyright Encore 2026--><a href='https://encoremusicians.com/hire/wedding-bands?utm_source=badge&utm_medium=web&utm_campaign=verified_badge&utm_content=light-medium' target="_parent"><img src='https://encoremusicians.com/img/embeds/badge-light.svg' alt='Book Ctrl Alt Repeat on Encore Musicians' style='width: 100px; height: 100px;'/></a>
   </div>
 
   <!-- FOOTER -->
