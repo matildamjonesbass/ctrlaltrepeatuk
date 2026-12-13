@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page is deliberately hidden: nothing on the website links here, and search engines are told not to list it.
+     Share it by sending people the address: https://www.ctrlaltrepeat.co.uk/EPK -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>CTRL ALT REPEAT | Electronic Press Kit</title>
+<link rel="icon" type="image/png" href="/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inconsolata:wght@400..700&family=Roboto:wght@400..900&family=Anton&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #000; color: #f5f1ea; font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.5; }
+  a { color: #ff7a1f; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #ffa04a; outline-offset: 3px; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .display { font-family: 'Anton', Impact, 'Arial Narrow Bold', 'Roboto', Helvetica, Arial, sans-serif; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
+  .mono { font-family: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .eyebrow { font-family: 'Inconsolata', ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #ff7a1f; }
+  h2 { margin: 10px 0 28px; font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.01em; color: #fff; }
+  h2:after { content: ""; display: block; width: 48px; height: 3px; margin-top: 14px; background: #ff7a1f; }
+  .sec { border-top: 1px solid #262626; padding: clamp(56px, 7vw, 96px) 0; }
+
+  /* Top */
+  .top { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
+  .top-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .top-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.82) 62%, #000 100%); }
+  .top-inner { position: relative; width: 100%; padding-bottom: clamp(40px, 6vw, 80px); }
+  .top-logo { display: block; width: clamp(110px, 13vw, 170px); height: auto; margin-bottom: 18px; }
+  .top .eyebrow { text-shadow: 0 1px 10px #000, 0 0 4px #000; }
+  .top h1 { margin: 6px 0 0; font-size: clamp(46px, 10vw, 128px); line-height: 0.95; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,0.6); }
+  .tagline { margin: 16px 0 0; max-width: 640px; font-size: clamp(17px, 1.8vw, 22px); color: #f5f1ea; text-shadow: 0 1px 12px rgba(0,0,0,0.8); }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .jump a { padding: 10px 18px; border: 1px solid rgba(255,255,255,0.7); border-radius: 999px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(0,0,0,0.35); }
+  .jump a:hover { border-color: #ff7a1f; color: #ff7a1f; }
+
+  /* Buttons */
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; padding: 16px 28px; border-radius: 2px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-orange { background: #ff7a1f; color: #000; }
+  .btn-orange:hover { background: #ffa04a; color: #000; }
+  .btn-line { background: transparent; color: #f5f1ea; border: 1px solid #5a5a5a; }
+  .btn-line:hover { border-color: #ff7a1f; color: #ff7a1f; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+
+  /* Bios */
+  .bio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .bio { border: 1px solid #262626; border-top: 3px solid #ff7a1f; background: #0b0b0b; padding: 28px; }
+  .bio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .bio-head .eyebrow { margin: 0; }
+  .bio p { margin: 0 0 16px; font-size: 17px; line-height: 1.75; color: #d6d0c6; }
+  .bio p:last-child { margin-bottom: 0; }
+  .copy { padding: 7px 14px; border: 1px solid #4a4a4a; border-radius: 999px; background: transparent; color: #f5f1ea; font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+  .copy:hover { border-color: #ff7a1f; color: #ff7a1f; }
+  .copy.done { border-color: #ff7a1f; color: #ff7a1f; }
+
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #262626; border: 1px solid #262626; }
+  .fact { background: #0b0b0b; padding: 22px 24px; }
+  .fact .eyebrow { font-size: 12px; }
+  .fact div:last-child { margin-top: 8px; font-size: 18px; color: #fff; line-height: 1.45; }
+
+  /* Video */
+  .video-frame { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; background: #000; border: 1px solid #3a3a3a; border-radius: 12px; overflow: hidden; }
+  .video-frame iframe, .video-poster { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-play { position: absolute; top: 50%; left: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(255,122,31,0.9); }
+  .video-play:after { content: ""; position: absolute; top: 24px; left: 33px; border-style: solid; border-width: 18px 0 18px 30px; border-color: transparent transparent transparent #000; }
+  .video-poster:hover .video-play { background: #ffa04a; }
+
+  /* Photos */
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gallery figure { margin: 0; position: relative; padding-bottom: 80%; overflow: hidden; border-radius: 8px; background: #151515; }
+  .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .note { margin: 18px 0 0; color: #a8a29a; font-size: 15px; }
+
+  /* Contact */
+  .contact { border: 1px solid #ff7a1f; background: #0b0b0b; padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px); text-align: center; }
+  .contact h2:after { margin-left: auto; margin-right: auto; }
+  .contact .mail { display: inline-block; margin-top: 4px; font-size: clamp(20px, 2.6vw, 28px); color: #fff; text-decoration: none; word-break: break-all; }
+  .contact .mail:hover { color: #ff7a1f; }
+  .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 26px; }
+  .socials a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 8px 0; }
+  .socials a:hover { color: #ff7a1f; }
+
+  .footer { border-top: 1px solid #262626; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #a8a29a; font-size: 14px; }
+  .footer img { width: 64px; height: 64px; display: block; }
+  .footer a { color: #fff; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
+  .footer a:hover { color: #ff7a1f; }
+
+  @media (max-width: 800px) {
+    .bio-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .bio { padding: 22px 20px; }
+    .gallery { grid-template-columns: 1fr; }
+    .btns .btn { flex: 1 1 100%; text-align: center; }
+    .top { min-height: 70vh; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP -->
+  <header class="top">
+    <img class="top-img" src="/images/hero-first.jpg" alt="">
+    <div class="top-shade" aria-hidden="true"></div>
+    <div class="wrap top-inner">
+      <div class="eyebrow">Electronic press kit</div>
+      <h1 class="display">CTRL ALT REPEAT</h1>
+      <p class="tagline">High-energy five-piece live band from Birmingham. Alt rock at the core, with indie, pop, funk and crowd favourites throughout.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#bio">Bio</a>
+        <a href="#livereel">Live reel</a>
+        <a href="#recorded">Recording</a>
+        <a href="#repertoire">Repertoire</a>
+        <a href="#photos">Photos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BIOS -->
+  <section class="sec" id="bio">
+    <div class="wrap">
+      <div class="eyebrow">About the band</div>
+      <h2>Biography</h2>
+      <div class="bio-grid">
+        <div class="bio">
+          <div class="bio-head"><div class="eyebrow">Short bio</div><button type="button" class="copy" data-copy="bio-short">Copy</button></div>
+          <div id="bio-short">
+            <p>CTRL ALT REPEAT are a five-piece live band from Birmingham, built on alt rock and packed with indie, pop, funk and crowd favourites. Two guitars, bass, drums and a powerhouse male vocal deliver tight, high-energy sets that fill dancefloors at pubs, weddings, festivals and private events across the Midlands and nationwide.</p>
+          </div>
+        </div>
+        <div class="bio">
+          <div class="bio-head"><div class="eyebrow">Long bio</div><button type="button" class="copy" data-copy="bio-long">Copy</button></div>
+          <div id="bio-long">
+            <p>CTRL ALT REPEAT are a five-piece live band from Birmingham who make every room feel like a headline show. Fronted by a male lead vocalist and driven by two guitars, bass and drums, the band have built their sound on alt rock, then thrown the doors open to indie anthems, pop hooks, funk grooves and the crowd favourites everybody knows every word to.</p>
+            <p>The result is a set that hits hard and never lets up. Known for tight musicianship, big energy and a genuinely professional approach, CTRL ALT REPEAT play regularly across the Midlands, from packed pubs and bars in Birmingham, Staffordshire, Shropshire, Warwickshire and Worcestershire to festival stages, and travel nationwide for the right event.</p>
+            <p>Away from the pub circuit, the band are just as at home at weddings, corporate events, private parties and community celebrations, tailoring the setlist and production to suit each venue and audience. The repertoire is refreshed regularly, so whether it is a first booking or a return visit, crowds can expect something new alongside the songs they came to sing.</p>
+            <p>Whatever the occasion, CTRL ALT REPEAT bring one promise to every gig: a full dancefloor and a crowd that wants to hit repeat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="facts" style="margin-top:40px">
+        <div class="fact"><div class="eyebrow">Based in</div><div>Birmingham, UK. Playing the Midlands and nationwide</div></div>
+        <div class="fact"><div class="eyebrow">Line-up</div><div>Five-piece: male lead vocals, two guitars, bass and drums</div></div>
+        <div class="fact"><div class="eyebrow">Genres</div><div>Alt rock, indie, pop, funk and crowd favourites</div></div>
+        <div class="fact"><div class="eyebrow">Available for</div><div>Pubs and bars, festivals, weddings, corporate and private events</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE REEL -->
+  <section class="sec" id="livereel">
+    <div class="wrap">
+      <div class="eyebrow">Watch</div>
+      <h2>Live reel</h2>
+      <div class="video-frame" id="video-frame">
+        <a class="video-poster" id="video-poster" href="https://www.youtube.com/watch?v=b1JZzv71-yY" aria-label="Play the CTRL ALT REPEAT live reel"><img src="https://img.youtube.com/vi/b1JZzv71-yY/maxresdefault.jpg" alt=""><span class="video-play"></span></a>
+      </div>
+      <p class="note">More live footage on <a href="https://www.youtube.com/@CtrlAltRepeatUK" target="_blank" rel="noopener">our YouTube channel</a>.</p>
+    </div>
+  </section>
+
+  <!-- RECORDED TRACK -->
+  <section class="sec" id="recorded">
+    <div class="wrap">
+      <div class="eyebrow">Studio recording</div>
+      <h2>Recorded track</h2>
+      <iframe style="border: 0; width: 100%; height: 120px; display: block;" src="https://bandcamp.com/EmbeddedPlayer/track=2507017524/size=large/bgcol=333333/linkcol=ff7a1f/tracklist=false/artwork=small/transparent=true/" seamless title="I Bet That You Look Good On The Dancefloor by CTRL ALT REPEAT on Bandcamp"><a href="https://ctrlaltrepeatuk.bandcamp.com/track/i-bet-that-you-look-good-on-the-dancefloor">I Bet That You Look Good On The Dancefloor by Arctic Monkeys, Ctrl Alt Repeat</a></iframe>
+      <p class="note">I Bet That You Look Good On The Dancefloor (Arctic Monkeys cover). <a href="https://ctrlaltrepeatuk.bandcamp.com/track/i-bet-that-you-look-good-on-the-dancefloor" target="_blank" rel="noopener">Listen on Bandcamp</a>.</p>
+    </div>
+  </section>
+
+  <!-- REPERTOIRE -->
+  <section class="sec" id="repertoire">
+    <div class="wrap">
+      <div class="eyebrow">Listen</div>
+      <h2>Repertoire</h2>
+      <iframe style="border-radius:12px; display:block" src="https://open.spotify.com/embed/playlist/3LG5vSysbV6LDHvwgog7yk?utm_source=generator" width="100%" height="452" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CTRL ALT REPEAT repertoire on Spotify"></iframe>
+      <p class="note">A taste of the set. The repertoire is updated regularly and can be tailored to the event.</p>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="sec" id="photos">
+    <div class="wrap">
+      <div class="eyebrow">Press photos</div>
+      <h2>Photos</h2>
+      <div class="gallery">
+        <figure><img src="/images/hero-first.jpg" alt="CTRL ALT REPEAT on stage in front of their neon logo" loading="lazy"></figure>
+        <figure><img src="/images/epk/live-stage.jpg" alt="CTRL ALT REPEAT playing a big stage to a crowd" loading="lazy"></figure>
+        <figure><img src="/images/epk/live-pub.jpg" alt="CTRL ALT REPEAT playing a packed pub" loading="lazy"></figure>
+        <figure><img src="/images/epk/live-crowd.jpg" alt="A crowd dancing to CTRL ALT REPEAT" loading="lazy"></figure>
+      </div>
+      <div class="btns">
+        <a class="btn btn-orange" href="https://drive.google.com/drive/folders/1lTDwOKnmJKzvRuTFTyIJHphE9ikFA96p?usp=share_link" target="_blank" rel="noopener">Hi-res photos (print)</a>
+        <a class="btn btn-line" href="https://drive.google.com/drive/folders/1ImDntjrNYTbcZZWE7G1XHAuTcKr_H06S?usp=share_link" target="_blank" rel="noopener">Lo-res photos (web and social)</a>
+        <a class="btn btn-line" href="/images/logo.png" download="ctrl-alt-repeat-logo.png">Download logo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="eyebrow">Bookings and press</div>
+        <h2>Get in touch</h2>
+        <a class="mail" href="mailto:contact@ctrlaltrepeat.co.uk">contact@ctrlaltrepeat.co.uk</a>
+        <div class="socials">
+          <a href="https://www.instagram.com/ctrlaltrepeatuk" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/ctrlaltrepeatuk" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.tiktok.com/@ctrlaltrepeatuk" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.youtube.com/@CtrlAltRepeatUK" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.ctrlaltrepeat.co.uk/">Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="/" aria-label="CTRL ALT REPEAT home"><img src="/images/logo.png" alt="CTRL ALT REPEAT" width="64" height="64"></a>
+    <a href="/">ctrlaltrepeat.co.uk</a>
+  </footer>
+
+<script>
+  // Live reel: load YouTube only when someone presses play.
+  (function () {
+    var f = document.getElementById('video-frame');
+    document.getElementById('video-poster').onclick = function (e) {
+      if (e && e.preventDefault) { e.preventDefault(); }
+      var i = document.createElement('iframe');
+      i.src = 'https://www.youtube.com/embed/b1JZzv71-yY?rel=0&autoplay=1';
+      i.title = 'CTRL ALT REPEAT live reel';
+      i.setAttribute('allowfullscreen', '');
+      i.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      i.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.innerHTML = '';
+      f.appendChild(i);
+      return false;
+    };
+  })();
+
+  // "Copy" buttons on the bios, so promoters can paste them straight into listings.
+  (function () {
+    var btns = document.querySelectorAll('.copy');
+    for (var n = 0; n < btns.length; n++) {
+      btns[n].onclick = function () {
+        var b = this;
+        var paras = document.getElementById(b.getAttribute('data-copy')).querySelectorAll('p');
+        var text = [];
+        for (var k = 0; k < paras.length; k++) { text.push(paras[k].textContent.trim()); }
+        text = text.join('\n\n');
+        function done() { b.textContent = 'Copied'; b.className = 'copy done'; setTimeout(function () { b.textContent = 'Copy'; b.className = 'copy'; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var t = document.createElement('textarea');
+          t.value = text; document.body.appendChild(t); t.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(t);
+        }
+      };
+    }
+  })();
+</script>
+</body>
+</html>
