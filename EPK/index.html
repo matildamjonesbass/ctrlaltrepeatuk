@@ -344,9 +344,6 @@
   .bio-block p { color: #d6d0c6; font-size: 18px; line-height: 1.75; margin: 0 0 20px; }
   .bio-block p:last-child { margin-bottom: 0; }
   .bio-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
-  .bio-head .copy { margin-top: 14px; }
-  .copy { padding: 8px 16px; background: transparent; cursor: pointer; font-family: inherit; }
-  .copy.done { border-color: #ff7a1f; color: #ff7a1f; }
   .epk-facts { margin-top: 72px; margin-top: clamp(48px, 6vw, 88px); text-align: left; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero-wrap .hero .big-date { margin-top: 0.12em; }
   @media (max-width: 900px) { .epk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -410,13 +407,13 @@
       <h2 class="section-title serif">Biography</h2>
       <div class="epk-bios">
         <div class="bio-block">
-          <div class="bio-head"><h3 class="serif">Short bio</h3><button type="button" class="btn-small copy" data-copy="bio-short">Copy</button></div>
+          <div class="bio-head"><h3 class="serif">Short bio</h3></div>
           <div id="bio-short">
             <p>CTRL ALT REPEAT are a five-piece live band from Birmingham, built on alt rock and packed with indie, pop, funk and crowd favourites. Two guitars, bass, drums and a powerhouse male vocal deliver tight, high-energy sets that fill dancefloors at pubs, weddings, festivals and private events across the Midlands and nationwide.</p>
           </div>
         </div>
         <div class="bio-block">
-          <div class="bio-head"><h3 class="serif">Long bio</h3><button type="button" class="btn-small copy" data-copy="bio-long">Copy</button></div>
+          <div class="bio-head"><h3 class="serif">Long bio</h3></div>
           <div id="bio-long">
             <p>CTRL ALT REPEAT are a five-piece band from the Midlands, fronted by a male lead vocalist and made up of two guitars, bass and drums. Based in Birmingham, they perform regularly across the Midlands and travel nationwide.</p>
             <p>While alt rock sits at the core of what they do, their setlist covers a wide mix of styles to keep every crowd engaged from start to finish. Their repertoire blends alt rock, indie, pop, funk and well-chosen crowd favourites, and they keep it fresh with regular updates. Their recorded take on Arctic Monkeys&rsquo; &ldquo;I Bet That You Look Good On The Dancefloor&rdquo; is out now on Bandcamp.</p>
@@ -533,28 +530,6 @@
   window.addEventListener('load', layoutNav);
   if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutNav); }
 
-  // "Copy" buttons on the bios, so promoters can paste them straight into listings.
-  (function () {
-    var btns = document.querySelectorAll('.copy');
-    for (var n = 0; n < btns.length; n++) {
-      btns[n].onclick = function () {
-        var b = this;
-        var paras = document.getElementById(b.getAttribute('data-copy')).querySelectorAll('p');
-        var text = [];
-        for (var k = 0; k < paras.length; k++) { text.push(paras[k].textContent.trim()); }
-        text = text.join('\n\n');
-        function done() { b.textContent = 'Copied'; b.className = 'copy done'; setTimeout(function () { b.textContent = 'Copy'; b.className = 'copy'; }, 2000); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {});
-        } else {
-          var t = document.createElement('textarea');
-          t.value = text; document.body.appendChild(t); t.select();
-          try { document.execCommand('copy'); done(); } catch (e) {}
-          document.body.removeChild(t);
-        }
-      };
-    }
-  })();
 </script>
 <script>
   // Keeps the menu bar pinned to the top of the screen once you scroll past it.
