@@ -338,14 +338,16 @@
 </style>
 <style>
   /* EPK-only additions, in the same style as the main site */
-  .epk-bios { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-gap: 24px; text-align: left; }
-  .epk-bios .tile p { color: #d6d0c6; font-size: 17px; line-height: 1.75; margin: 0 0 16px; }
-  .epk-bios .tile p:last-child { margin-bottom: 0; }
-  .bio-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .copy { margin: 0; padding: 8px 16px; background: transparent; cursor: pointer; font-family: inherit; }
+  .epk-bios { max-width: 760px; margin: 0 auto; text-align: center; }
+  .bio-block + .bio-block { margin-top: 64px; margin-top: clamp(44px, 6vw, 80px); }
+  .bio-block h3 { margin: 0; font-size: 26px; color: #f5f1ea; }
+  .bio-block p { color: #d6d0c6; font-size: 18px; line-height: 1.75; margin: 0 0 20px; }
+  .bio-block p:last-child { margin-bottom: 0; }
+  .bio-head { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+  .bio-head .copy { margin-top: 14px; }
+  .copy { padding: 8px 16px; background: transparent; cursor: pointer; font-family: inherit; }
   .copy.done { border-color: #ff7a1f; color: #ff7a1f; }
-  .epk-facts { margin-top: 24px; text-align: left; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .epk-bios { align-items: start; }
+  .epk-facts { margin-top: 72px; margin-top: clamp(48px, 6vw, 88px); text-align: left; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .hero-wrap .hero .big-date { margin-top: 0.12em; }
   @media (max-width: 900px) { .epk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 520px) { .epk-facts { grid-template-columns: 1fr; } }
@@ -361,7 +363,6 @@
   #livereel, #recorded, #repertoire, #photos, #contact { border-top: 0; }
   #bio { border-top: 0; padding-top: 72px; padding-top: clamp(40px, 6vw, 88px); }
   #contact { padding-bottom: 88px; padding-bottom: clamp(56px, 7vw, 96px); }
-  @media (max-width: 800px) { .epk-bios { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .epk-gallery { grid-template-columns: 1fr; } .epk-btns .btn, .epk-btns .btn-small { width: 100%; text-align: center; } }
 </style>
 </head>
@@ -405,19 +406,18 @@
       <div class="eyebrow">Electronic press kit</div>
       <h2 class="section-title serif">Biography</h2>
       <div class="epk-bios">
-        <div class="tile">
+        <div class="bio-block">
           <div class="bio-head"><h3 class="serif">Short bio</h3><button type="button" class="btn-small copy" data-copy="bio-short">Copy</button></div>
           <div id="bio-short">
             <p>CTRL ALT REPEAT are a five-piece live band from Birmingham, built on alt rock and packed with indie, pop, funk and crowd favourites. Two guitars, bass, drums and a powerhouse male vocal deliver tight, high-energy sets that fill dancefloors at pubs, weddings, festivals and private events across the Midlands and nationwide.</p>
           </div>
         </div>
-        <div class="tile">
+        <div class="bio-block">
           <div class="bio-head"><h3 class="serif">Long bio</h3><button type="button" class="btn-small copy" data-copy="bio-long">Copy</button></div>
           <div id="bio-long">
-            <p>CTRL ALT REPEAT are a five-piece live band from Birmingham who make every room feel like a headline show. Fronted by a male lead vocalist and driven by two guitars, bass and drums, the band have built their sound on alt rock, then thrown the doors open to indie anthems, pop hooks, funk grooves and the crowd favourites everybody knows every word to.</p>
-            <p>The result is a set that hits hard and never lets up. Known for tight musicianship, big energy and a genuinely professional approach, CTRL ALT REPEAT play regularly across the Midlands, from packed pubs and bars in Birmingham, Staffordshire, Shropshire, Warwickshire and Worcestershire to festival stages, and travel nationwide for the right event.</p>
-            <p>Away from the pub circuit, the band are just as at home at weddings, corporate events, private parties and community celebrations, tailoring the setlist and production to suit each venue and audience. The repertoire is refreshed regularly, so whether it is a first booking or a return visit, crowds can expect something new alongside the songs they came to sing.</p>
-            <p>Whatever the occasion, CTRL ALT REPEAT bring one promise to every gig: a full dancefloor and a crowd that wants to hit repeat.</p>
+            <p>CTRL ALT REPEAT are a five-piece band from the Midlands, fronted by a male lead vocalist and made up of two guitars, bass and drums. Based in Birmingham, they perform regularly across the Midlands and travel nationwide.</p>
+            <p>While alt rock sits at the core of what they do, their setlist covers a wide mix of styles to keep every crowd engaged from start to finish. Their repertoire blends alt rock, indie, pop, funk and well-chosen crowd favourites, and they keep it fresh with regular updates. Their recorded take on Arctic Monkeys&rsquo; &ldquo;I Bet That You Look Good On The Dancefloor&rdquo; is out now on Bandcamp.</p>
+            <p>Known for tight playing, high energy and a professional approach, the band focus on delivering a great live experience every time. They play weddings, private parties, corporate events, festivals, pubs and special celebrations, tailoring the set and setup to suit the event and the budget.</p>
           </div>
         </div>
       </div>
