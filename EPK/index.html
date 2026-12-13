@@ -359,10 +359,13 @@
   .epk-btns .btn-small { margin-top: 0; }
   .bandcamp-wrap { max-width: 860px; margin: 0 auto; }
   .bandcamp-wrap iframe { display: block; border: 0; width: 100%; height: 120px; }
-  #bio .section-title, #livereel .section-title, #recorded .section-title, #photos .section-title { margin-top: 12px; }
-  #livereel, #recorded, #repertoire, #photos, #contact { border-top: 0; }
-  #bio { border-top: 0; padding-top: 72px; padding-top: clamp(40px, 6vw, 88px); }
-  #contact { padding-bottom: 88px; padding-bottom: clamp(56px, 7vw, 96px); }
+  /* Equal spacing: the same gap between every section, from the logo down to the footer */
+  :root { --epk-gap: 64px; --epk-gap: clamp(64px, 8vw, 120px); }
+  #bio, #livereel, #recorded, #repertoire, #photos, #contact { border-top: 0; padding: 0; margin-top: var(--epk-gap); }
+  #contact { padding-bottom: var(--epk-gap); }
+  #bio .section-title, #livereel .section-title, #recorded .section-title, #repertoire .section-title, #photos .section-title { margin-top: 0; }
+  #bio .section-title { margin-top: 12px; }
+  .nav-logo { padding-bottom: 0; }
   @media (max-width: 600px) { .epk-gallery { grid-template-columns: 1fr; } .epk-btns .btn, .epk-btns .btn-small { width: 100%; text-align: center; } }
 </style>
 </head>
