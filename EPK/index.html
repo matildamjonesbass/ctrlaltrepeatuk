@@ -4,119 +4,383 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- This page is deliberately hidden: nothing on the website links here, and search engines are told not to list it.
-     Share it by sending people the address: https://www.ctrlaltrepeat.co.uk/EPK -->
+     Share it by sending people the address: https://www.ctrlaltrepeat.co.uk/EPK
+     The styles below are copied from the main page (index.html) so the two look the same. -->
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CTRL ALT REPEAT | Electronic Press Kit</title>
 <link rel="icon" type="image/png" href="/images/logo.png">
+<link rel="preload" as="image" href="/images/hero-first.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inconsolata:wght@400..700&family=Roboto:wght@400..900&family=Anton&display=swap">
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #000; color: #f5f1ea; font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.5; }
+  body {
+    margin: 0;
+    background: #000000;
+    color: #f5f1ea;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    text-align: center;
+    overflow-x: hidden;
+  }
   a { color: #ff7a1f; }
-  a:focus-visible, button:focus-visible { outline: 2px solid #ffa04a; outline-offset: 3px; }
-  img { max-width: 100%; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
-  .display { font-family: 'Anton', Impact, 'Arial Narrow Bold', 'Roboto', Helvetica, Arial, sans-serif; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; }
-  .mono { font-family: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .eyebrow { font-family: 'Inconsolata', ui-monospace, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #ff7a1f; }
-  h2 { margin: 10px 0 28px; font-family: 'Roboto', system-ui, sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.01em; color: #fff; }
-  h2:after { content: ""; display: block; width: 48px; height: 3px; margin-top: 14px; background: #ff7a1f; }
-  .sec { border-top: 1px solid #262626; padding: clamp(56px, 7vw, 96px) 0; }
-
-  /* Top */
-  .top { position: relative; min-height: 78vh; display: flex; align-items: flex-end; overflow: hidden; }
-  .top-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-  .top-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.82) 62%, #000 100%); }
-  .top-inner { position: relative; width: 100%; padding-bottom: clamp(40px, 6vw, 80px); }
-  .top-logo { display: block; width: clamp(110px, 13vw, 170px); height: auto; margin-bottom: 18px; }
-  .top .eyebrow { text-shadow: 0 1px 10px #000, 0 0 4px #000; }
-  .top h1 { margin: 6px 0 0; font-size: clamp(46px, 10vw, 128px); line-height: 0.95; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,0.6); }
-  .tagline { margin: 16px 0 0; max-width: 640px; font-size: clamp(17px, 1.8vw, 22px); color: #f5f1ea; text-shadow: 0 1px 12px rgba(0,0,0,0.8); }
-  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-  .jump a { padding: 10px 18px; border: 1px solid rgba(255,255,255,0.7); border-radius: 999px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(0,0,0,0.35); }
-  .jump a:hover { border-color: #ff7a1f; color: #ff7a1f; }
+  a:focus-visible { outline: 2px solid #ffa04a; outline-offset: 3px; }
+  .serif { font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 700; font-variant-numeric: lining-nums; }
+  .serif.display { font-family: 'Anton', Impact, 'Haettenschweiler', 'Arial Narrow Bold', 'Roboto', Helvetica, Arial, sans-serif; font-weight: 400; letter-spacing: 0.02em; }
+  .eyebrow, .point-num, .rev-name, .gig-mon, .cform label { font-family: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+  :root { --gap: clamp(48px, 7vw, 130px); --logo: clamp(240px, 24vw, 420px); }
+  .sec { border-top: 1px solid #262626; padding: 88px 0; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #ff7a1f; }
+  .section-title { margin: 12px 0 28px; font-size: 32px; font-size: clamp(30px, 4.5vw, 48px); line-height: 1.1; color: #f5f1ea; }
+  .lead { max-width: 640px; margin: 0 auto; font-size: 19px; line-height: 1.7; color: #d6d0c6; }
 
   /* Buttons */
-  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; padding: 16px 28px; border-radius: 2px; border: 0; cursor: pointer; font-family: inherit; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; padding: 18px 34px; border-radius: 2px; }
   .btn-orange { background: #ff7a1f; color: #000; }
   .btn-orange:hover { background: #ffa04a; color: #000; }
-  .btn-line { background: transparent; color: #f5f1ea; border: 1px solid #5a5a5a; }
-  .btn-line:hover { border-color: #ff7a1f; color: #ff7a1f; }
-  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .btn-small { display: inline-block; margin-top: 16px; color: #f5f1ea; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border: 1px solid #5a5a5a; padding: 12px 24px; border-radius: 2px; }
+  .btn-small:hover { border-color: #ff7a1f; color: #ff7a1f; }
 
-  /* Bios */
-  .bio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-  .bio { border: 1px solid #262626; border-top: 3px solid #ff7a1f; background: #0b0b0b; padding: 28px; }
-  .bio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .bio-head .eyebrow { margin: 0; }
-  .bio p { margin: 0 0 16px; font-size: 17px; line-height: 1.75; color: #d6d0c6; }
-  .bio p:last-child { margin-bottom: 0; }
-  .copy { padding: 7px 14px; border: 1px solid #4a4a4a; border-radius: 999px; background: transparent; color: #f5f1ea; font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
-  .copy:hover { border-color: #ff7a1f; color: #ff7a1f; }
-  .copy.done { border-color: #ff7a1f; color: #ff7a1f; }
+  /* Logo and menu */
+  .nav { background: #000; }
+  .nav-bar { padding: 20px 48px 0; padding: 20px clamp(24px, 5vw, 64px) 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; margin-left: -16px; }
+  .nav-links a { color: #ffffff; text-decoration: none; padding: 12px 16px; font-size: 16px; font-weight: 600; }
+  .nav-links a:hover { color: #ff7a1f; }
+  .social { display: flex; align-items: center; margin-right: -9px; }
+  .social a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #ffffff; }
+  .social a:hover { color: #ff7a1f; }
+  .social svg { width: 26px; height: 26px; fill: currentColor; display: block; }
+  .nav-bar.fixed { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: #000; padding-bottom: 6px; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.75); }
+  .nav-bar.fixed.stacked .social { display: none; }
+  .nav-bar.fixed.stacked .nav-links a { padding: 8px 12px; font-size: 15px; }
+  html { scroll-padding-top: 64px; }
+  .nav-bar.stacked { justify-content: center; }
+  .nav-bar.stacked .nav-links { margin-left: 0; justify-content: center; }
+  .nav-bar.stacked .social { margin-right: 0; }
+  /* the gap from the menu to the logo matches the gap from the logo to the heading below it, at every width */
+  .nav-logo { display: flex; justify-content: center; padding: 30px 32px 0; padding-top: clamp(8px, 2.12vw, 38px); }
+  .logo { display: block; line-height: 0; }
+  .logo img { display: block; width: 300px; width: var(--logo); height: auto; }
+  /* the section under the logo: no line, and the same gap below the logo as above it */
+  #hero-btns { display: none !important; }
+  #media, #gigs, #repertoire, #contact { border-top: 0; }
+  #media { padding: 0 0 8px; }
+  #gigs { padding-top: 40px; }
+  #events { border-top: 0; padding-top: 88px; padding-top: calc(var(--gap) - var(--logo) * 0.044); padding-bottom: 0; }
+  #events .section-title { margin: -0.2em auto 0; max-width: 800px; text-transform: uppercase; letter-spacing: 0.01em; color: #ffffff; font-size: 34px; font-size: clamp(32px, 5vw, 60px); line-height: 1.1; }
+  .occ-intro { padding-bottom: 56px; }
+  .occ-band { background: #000000; padding: 36px 0 48px; }
+  .occ-grid { max-width: 1240px; margin: 0 auto; padding: 0 16px; padding: 0 clamp(12px, 2.2vw, 32px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 32px 16px; grid-gap: clamp(24px, 3.9vw, 56px) clamp(8px, 2.8vw, 40px); }
+  .occ-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .occ-photo { position: relative; width: 100%; height: 0; padding-bottom: 80%; border-radius: 8px; border-radius: clamp(6px, 0.85vw, 12px); overflow: hidden; background: #151515; }
+  .occ-photo img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .occ-photo .occ-ph { top: 50%; left: 50%; width: 38%; height: auto; transform: translate(-50%, -50%); opacity: 0.22; }
+  .occ-card h3 { margin: 16px 0 0; margin: clamp(10px, 1.8vw, 26px) 0 0; font-size: 16px; font-size: clamp(9px, 1.95vw, 28px); line-height: 1.15; text-transform: uppercase; letter-spacing: 0.02em; color: #ffffff; max-width: 100%; }
+  .occ-card p { margin: 8px 0 0; margin: clamp(6px, 0.85vw, 12px) 0 0; max-width: 340px; font-size: 10px; font-size: clamp(7px, 1.18vw, 17px); line-height: 1.6; color: #ffffff; flex-grow: 1; }
+  .btn-outline { display: inline-block; margin-top: 16px; margin-top: clamp(10px, 1.8vw, 26px); padding: 8px 22px; padding: clamp(5px, 0.9vw, 13px) clamp(12px, 2.6vw, 38px); border: 1px solid #ffffff; border-radius: 999px; color: #ffffff; text-decoration: none; font-size: 10px; font-size: clamp(7px, 1vw, 14px); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .btn-outline:hover { border-color: #ff7a1f; color: #ff7a1f; }
+  .occ-note { margin: 64px 0 0; padding: 0 32px; color: #ffffff; font-size: 18px; }
 
-  /* Facts */
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #262626; border: 1px solid #262626; }
-  .fact { background: #0b0b0b; padding: 22px 24px; }
-  .fact .eyebrow { font-size: 12px; }
-  .fact div:last-child { margin-top: 8px; font-size: 18px; color: #fff; line-height: 1.45; }
+  /* Next live date */
+  .hero { padding-top: 64px; padding-bottom: 64px; }
+  .big-date { margin: 20px 0 0; font-size: 56px; font-size: clamp(56px, 11vw, 140px); line-height: 1; color: #ffffff; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.65); }
+  .hero-wrap .eyebrow, .hero-wrap .sub, .hero-wrap .venue, .hero-wrap .meta { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
+  .sub { font-size: 20px; color: #f5f1ea; margin-top: 20px; }
+  .venue { margin: 28px 0 0; font-size: 30px; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.15; color: #f5f1ea; }
+  .meta { font-size: 17px; color: #f5f1ea; margin-top: 12px; }
+  .btns { margin-top: 28px; }
 
-  /* Video */
-  .video-frame { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; background: #000; border: 1px solid #3a3a3a; border-radius: 12px; overflow: hidden; }
-  .video-frame iframe, .video-poster { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block; }
+  /* Hero photo slideshow */
+  .hero-wrap { position: relative; overflow: hidden; background: #000; display: flex; align-items: center; min-height: 640px; min-height: 86vh; }
+  .hero-wrap .hero { width: 100%; }
+  .hero-slides, .hero-shade { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+  .hero-slide { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0; transition: opacity 1.6s ease-in-out; }
+  .hero-slide.on { opacity: 1; }
+  .hero-slide > .hero-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .hero-slide.first { transition-duration: 0.6s; }
+  .hero-wrap .hero { transition: opacity 0.6s ease; }
+  .hero-wait .hero-wrap .hero { opacity: 0; }
+  .time-wrap { transition: opacity 0.4s ease; }
+  .time-wait .time-wrap { opacity: 0; }
+  .hero-wrap .hero { position: relative; }
+
+  /* Cards (events and media) */
+  .video-frame { position: relative; width: 100%; max-width: 960px; margin: 0 auto; height: 0; padding-bottom: 56.25%; background: #000; border: 1px solid #3a3a3a; border-radius: 12px; overflow: hidden; }
+  .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .video-poster { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; }
   .video-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .video-play { position: absolute; top: 50%; left: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(255,122,31,0.9); }
-  .video-play:after { content: ""; position: absolute; top: 24px; left: 33px; border-style: solid; border-width: 18px 0 18px 30px; border-color: transparent transparent transparent #000; }
-  .video-poster:hover .video-play { background: #ffa04a; }
+  .video-play { position: absolute; top: 50%; left: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(120,120,120,0.6); }
+  .video-play:after { content: ""; position: absolute; top: 24px; left: 33px; border-style: solid; border-width: 18px 0 18px 30px; border-color: transparent transparent transparent rgba(255,255,255,0.85); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); grid-gap: 24px; }
+  .tile { border: 1px solid #262626; border-top: 3px solid #ff7a1f; background: #0b0b0b; padding: 32px 28px; }
+  .tile h3 { margin: 0; font-size: 26px; color: #f5f1ea; }
+  .tile p { margin: 12px 0 0; color: #a8a29a; font-size: 16px; line-height: 1.6; }
+  .note { margin: 28px 0 0; color: #a8a29a; font-size: 18px; }
 
-  /* Photos */
-  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .gallery figure { margin: 0; position: relative; padding-bottom: 80%; overflow: hidden; border-radius: 8px; background: #151515; }
-  .gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .note { margin: 18px 0 0; color: #a8a29a; font-size: 15px; }
+  /* Gig list */
+  #gig-list { text-align: left; max-width: 1040px; margin: 0 auto; padding-top: 12px; }
+  #gigs .wrap { max-width: 1240px; }
+  .gig { display: flex; align-items: center; width: 49%; margin-top: -28px; margin-top: calc(clamp(54px, 8vw, 90px) * -0.42); }
+  .gig:first-child { margin-top: 0; }
+  .gig.l { margin-right: auto; }
+  .gig.r { margin-left: auto; flex-direction: row-reverse; }
+  .gig-box { flex: 0 0 auto; width: 72px; width: clamp(54px, 8vw, 90px); height: 72px; height: clamp(54px, 8vw, 90px); background: #d9d9d9; color: #111; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .gig-mon { font-size: 11px; font-size: clamp(9px, 1.2vw, 16px); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.2; font-weight: 500; }
+  .gig-day { font-size: 26px; font-size: clamp(20px, 2.9vw, 38px); line-height: 1.1; }
+  .gig-body { flex: 1 1 auto; min-width: 0; padding: 0 12px; }
+  .gig.l .gig-body { text-align: right; }
+  .gig.r .gig-body { text-align: left; }
+  .gig-venue { min-height: 36px; min-height: clamp(27px, 4vw, 45px); display: flex; align-items: flex-end; padding-bottom: 8px; border-bottom: 1px solid #bdbdbd; font-size: 15px; font-size: clamp(13px, 1.9vw, 24px); line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; color: #ffffff; font-weight: 600; }
+  .gig.l .gig-venue { justify-content: flex-end; }
+  .gig.r .gig-venue { justify-content: flex-start; }
+  .gig-sub { min-height: 36px; min-height: clamp(27px, 4vw, 45px); padding-top: 8px; display: flex; flex-wrap: nowrap; align-items: flex-start; font-size: 12px; font-size: clamp(10px, 1.35vw, 17px); line-height: 1.35; text-transform: uppercase; letter-spacing: 0.02em; color: #e8e8e8; }
+  .gig.l .gig-sub { justify-content: flex-end; }
+  .gig.r .gig-sub { justify-content: flex-start; }
+  .gig-addr { padding: 0; flex: 0 1 auto; min-width: 0; }
+  .gig-time { flex: 0 0 auto; white-space: nowrap; padding-left: 10px; border-left: 1px solid #bdbdbd; color: #ff7a1f; font-weight: 700; }
+  .gig.l .gig-time { padding-right: 0; }
+  .gig-addr + .gig-time { margin-left: 0; }
+  .gig-only { color: #ff7a1f; font-weight: 700; }
+  @media (max-width: 640px) {
+    .gig, .gig.l, .gig.r { width: 100%; margin: 0 0 22px; flex-direction: row; }
+    .gig .gig-body, .gig.l .gig-body, .gig.r .gig-body { text-align: left; padding: 0 0 0 12px; }
+    .gig.l .gig-venue, .gig.r .gig-venue, .gig.l .gig-sub, .gig.r .gig-sub { justify-content: flex-start; }
+    }
+  .spotify-wrap { max-width: 860px; margin: 0 auto; }
+  .spotify-wrap iframe { display: block; }
+  .about-text { max-width: 1040px; margin: 0 auto; }
+  .about-text p { margin: 0 0 22px; font-size: 18px; line-height: 1.75; color: #d6d0c6; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .reviews { border-top: 0; padding-bottom: 72px; }
+  .rev-viewport { overflow: hidden; width: 100%; margin: 0; }
+  .rev-track { display: flex; -webkit-transition: -webkit-transform 0.7s ease; transition: transform 0.7s ease; }
+  .rev-track.snap { -webkit-transition: none; transition: none; }
+  .rev-slide { flex: 0 0 100%; width: 100%; box-sizing: border-box; padding: 0 80px; padding: 0 clamp(64px, 9vw, 150px); text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .rev-head { margin: 0 auto; max-width: 1100px; color: #ffffff; font-size: 22px; font-size: clamp(20px, 2.6vw, 34px); line-height: 1.25; }
+  .rev-body { margin: 18px auto 0; max-width: 1000px; color: #d6d0c6; font-size: 16px; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.7; white-space: pre-line; }
+  .rev-name { margin-top: 22px; color: #ff7a1f; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .rev-dots { margin-top: 30px; text-align: center; line-height: 0; }
+  .rev-dot { display: inline-block; width: 9px; height: 9px; margin: 0 6px; padding: 0; border: 0; border-radius: 50%; background: #3a3a3a; cursor: pointer; }
+  .rev-dot.on { background: #ff7a1f; }
+  @media (prefers-reduced-motion: reduce) { .rev-track { -webkit-transition: none; transition: none; } }
+  #reviews { min-height: 100vh; box-sizing: border-box; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; }
+  #reviews .wrap { width: 100%; box-sizing: border-box; }
+  #reviews .rev-viewport, #reviews .rev-dots { -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+  .rev-stage { position: relative; }
+  .rev-arrow { position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 1px solid #4a4a4a; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #ffffff; cursor: pointer; z-index: 5; }
+  .rev-arrow:hover { border-color: #ff7a1f; color: #ff7a1f; }
+  .rev-arrow:after { content: ""; position: absolute; top: 50%; left: 50%; width: 11px; height: 11px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+  .rev-prev { left: 24px; left: clamp(10px, 2.5vw, 40px); }
+  .rev-next { right: 24px; right: clamp(10px, 2.5vw, 40px); }
+  .rev-prev:after { margin: -6px 0 0 -3px; -webkit-transform: rotate(-135deg); transform: rotate(-135deg); }
+  .rev-next:after { margin: -6px 0 0 -8px; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+  .rev-stage.single .rev-arrow, .rev-stage.single ~ .rev-dots .rev-mini { display: none; }
+  .rev-dots { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; line-height: 0; }
+  .rev-mini { display: none; position: static; width: 36px; height: 36px; margin: 0 8px; }
+  .rev-mini.rev-prev, .rev-mini.rev-next { position: relative; top: auto; left: auto; right: auto; margin-top: 0; }
+  @media (max-width: 700px) {
+    .rev-stage .rev-arrow { display: none; }
+    .rev-dots .rev-mini { display: block; }
+    .rev-slide { padding: 0 20px; }
+  }
+  .cform { margin: 32px auto 0; max-width: 640px; text-align: left; }
+  .cf-row { display: flex; margin: 0 -10px; }
+  .cf-row label { flex: 1 1 0; min-width: 0; margin: 0 10px; }
+  .cform label { display: block; margin-bottom: 20px; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #ff7a1f; }
+  .cform input, .cform select, .cform textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 14px 16px; background: #000000; border: 1px solid #3a3a3a; border-radius: 4px; color: #ffffff; font-family: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; font-weight: 400; -webkit-appearance: none; appearance: none; }
+  .cform select { background-image: linear-gradient(45deg, transparent 50%, #ffffff 50%), linear-gradient(135deg, #ffffff 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  .cform textarea { resize: vertical; min-height: 130px; }
+  .cform input:focus, .cform select:focus, .cform textarea:focus { outline: none; border-color: #ff7a1f; }
+  .cform .invalid { border-color: #ff4d4d; }
+  .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cf-send { display: block; margin: 8px auto 0; border: 0; cursor: pointer; font-family: inherit; }
+  .cf-send[disabled] { opacity: 0.6; cursor: default; }
+  .cf-status { min-height: 24px; margin: 18px 0 0; text-align: center; font-size: 16px; color: #ffffff; }
+  .cf-status.ok { color: #ff7a1f; }
+  .cf-status.err { color: #ff8a8a; }
+  .contact-social { display: flex; justify-content: center; margin-top: 12px; }
+  .contact-social a { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin: 0 4px; color: #ffffff; }
+  .contact-social a:hover { color: #ff7a1f; }
+  .contact-social svg { width: 26px; height: 26px; fill: currentColor; display: block; }
+  @media (max-width: 560px) { .cf-row { display: block; margin: 0; } .cf-row label { margin: 0 0 20px; } }
+  /* equal, tighter space above and below the contact box */
+  #reviews .section-title { margin-top: 12px; margin-top: calc(30px - 0.44em); }
+  #contact { padding-top: 56px; padding-top: clamp(40px, 5vw, 72px); padding-bottom: 0; }
+  #reviews { -webkit-justify-content: flex-start; justify-content: flex-start; padding-top: 44px; padding-top: calc(clamp(40px, 5vw, 72px) - 12px); }
+  /* footer: full size on wide screens; below about 700px everything shrinks in proportion so it stays on one line */
+  body .footer { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; padding: 24px 24px; padding: clamp(12px, 3.4vw, 28px) clamp(12px, 4.6vw, 32px); }
+  body .footer-logo { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin: 4px 16px 4px 0; margin: 4px clamp(6px, 3.4vw, 24px) 4px 0; }
+  body .footer-logo img { width: 72px; height: 72px; width: clamp(40px, 13.7vw, 96px); height: clamp(40px, 13.7vw, 96px); }
+  body .footer-links { display: -webkit-flex; display: flex; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; -webkit-flex: 0 1 auto; flex: 0 1 auto; min-width: 0; }
+  body .footer-links a { padding: 12px 10px; padding: clamp(8px, 1.7vw, 12px) clamp(3px, 2.3vw, 16px); font-size: 11px; font-size: clamp(7px, 1.86vw, 13px); letter-spacing: 1px; letter-spacing: clamp(0.3px, 0.286vw, 2px); white-space: nowrap; }
+  /* testimonials: always the same distance above the footer */
+  #reviews { min-height: 0; padding-bottom: 56px; padding-bottom: clamp(48px, 6vw, 88px); }
+  .gigs-note { margin: 40px 0 0; margin: clamp(28px, 3.5vw, 48px) 0 0; text-align: center; color: #ffffff; font-size: 16px; font-size: clamp(14px, 1.4vw, 18px); }
+  .gig-empty { display: none; color: #a8a29a; font-size: 18px; margin: 0; padding: 8px 0; }
+
+  /* About */
+  .points { max-width: 900px; margin: 44px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-gap: 28px; }
+  .point-num { font-size: 14px; font-weight: 600; letter-spacing: 3px; color: #ff7a1f; }
+  .point p { margin: 8px 0 0; color: #d6d0c6; line-height: 1.6; }
 
   /* Contact */
-  .contact { border: 1px solid #ff7a1f; background: #0b0b0b; padding: clamp(32px, 5vw, 56px) clamp(20px, 4vw, 48px); text-align: center; }
-  .contact h2:after { margin-left: auto; margin-right: auto; }
-  .contact .mail { display: inline-block; margin-top: 4px; font-size: clamp(20px, 2.6vw, 28px); color: #fff; text-decoration: none; word-break: break-all; }
-  .contact .mail:hover { color: #ff7a1f; }
-  .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 26px; }
-  .socials a { color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 8px 0; }
-  .socials a:hover { color: #ff7a1f; }
+  .contact-card { max-width: 820px; margin: 0 auto; border: 1px solid #ff7a1f; background: #0b0b0b; padding: 56px 40px; }
+  .contact-card .btn { margin-top: 32px; }
+  .contact-row { display: flex; flex-wrap: wrap; justify-content: center; margin: 36px -20px 0; }
+  .contact-row > div { margin: 12px 24px; }
+  .contact-row a { display: inline-block; margin-top: 6px; padding: 6px 0; color: #f5f1ea; font-size: 20px; text-decoration: none; }
+  .contact-row a:hover { color: #ff7a1f; }
 
-  .footer { border-top: 1px solid #262626; padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #a8a29a; font-size: 14px; }
-  .footer img { width: 64px; height: 64px; display: block; }
-  .footer a { color: #fff; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; font-size: 13px; }
-  .footer a:hover { color: #ff7a1f; }
+  /* Footer */
+  .footer { border-top: 1px solid #262626; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; color: #a8a29a; text-align: left; }
+  .footer-logo { display: block; line-height: 0; margin: 4px 24px 4px 0; }
+  .footer-logo img { display: block; width: 96px; height: 96px; }
+  .footer-links a { padding: 12px 16px; color: #ffffff; text-decoration: none; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+  .footer-links a:hover { color: #ff7a1f; }
 
-  @media (max-width: 800px) {
-    .bio-grid { grid-template-columns: 1fr; }
-  }
   @media (max-width: 600px) {
-    .wrap { padding: 0 20px; }
-    .bio { padding: 22px 20px; }
-    .gallery { grid-template-columns: 1fr; }
-    .btns .btn { flex: 1 1 100%; text-align: center; }
-    .top { min-height: 70vh; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .sec { padding: 64px 0; }
+    .nav-bar { padding-top: 12px; }
+    .nav-logo { padding-left: 16px; padding-right: 16px; }
+    .hero { padding-top: 40px; padding-bottom: 40px; }
+    .contact-card { padding: 40px 20px; }
   }
+
+  /* LEFT-ALIGNED HERO: text on the left with a soft black fade behind it only (strength set per photo); the rest of the photo stays bright.
+     The text keeps the same distance from the left edge on wide screens, and shrinks in proportion on narrow ones. */
+  .hero-wrap .hero { max-width: none; margin: 0; text-align: left; padding-left: 48px; padding-left: clamp(24px, 5vw, 64px); padding-right: 24px; }
+  .hero-wrap .hero > * { max-width: 52vw; }
+  .hero-wrap .hero .eyebrow { font-size: 11px; font-size: clamp(11px, 1vw, 14px); }
+  .hero-wrap .hero .big-date { font-size: 40px; font-size: clamp(34px, 8vw, 124px); margin-top: -0.17em; }
+  .hero-wrap .hero .sub { font-size: 16px; font-size: clamp(15px, 1.55vw, 22px); margin-top: 1.4vw; }
+  .hero-wrap .hero .venue { font-size: 24px; font-size: clamp(22px, 3vw, 44px); margin-top: 2vw; }
+  .hero-wrap .hero .meta { font-size: 15px; font-size: clamp(14px, 1.35vw, 19px); }
+  .hero-wrap .hero .btns { margin-top: 24px; margin-top: clamp(20px, 2.2vw, 32px); }
+  .hero-wrap .hero .btn { font-size: 13px; font-size: clamp(12px, 1.05vw, 14px); padding: 16px 28px; padding: clamp(14px, 1.35vw, 18px) clamp(22px, 2.5vw, 34px); }
+  @media (max-width: 700px) {
+    .nav-bar { justify-content: center; }
+    .nav-bar .nav-links { margin-left: 0; justify-content: center; }
+    .nav-bar .social { margin-right: 0; }
+  }
+  @media (max-width: 560px) {
+    .hero-wrap .hero > * { max-width: 88vw; }
+    .hero-wrap .hero .big-date { margin-top: -0.17em; }
+    .hero-wrap .hero .sub { margin-top: 12px; }
+    .hero-wrap .hero .venue { margin-top: 18px; }
+  }
+
+  /* HERO READABILITY: the side fade behind the text is set per photo by the script (see "Hero readability" below),
+     so every photo gets just enough darkening for the text to pass a contrast check. The top and bottom fades stay. */
+  .hero-shade { background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 78%, #000 100%); }
+  .hero-dim { position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.62; background: linear-gradient(to right, #000 0, #000 60%, rgba(0,0,0,0) 85%); -webkit-transition: opacity 0.6s ease; transition: opacity 0.6s ease; }
+
+  /* WHAT WE DO + WHO WE ARE: tighter spacing under the logo and the title, About on the left, boxed cards on the right */
+  #events { padding-top: 24px; padding-top: clamp(14px, 2.2vw, 36px); }
+  #events .section-title { max-width: none; margin: 0 auto; font-size: 34px; font-size: clamp(15px, 4.1vw, 60px); }
+  #events .occ-intro { max-width: 1400px; padding-bottom: 20px; padding-bottom: clamp(12px, 1.9vw, 30px); }
+  .occ-band { padding: 0 0 40px; padding: 0 0 clamp(24px, 3vw, 48px); }
+  .occ-layout { max-width: 1400px; margin: 0 auto; padding: 0 32px; padding: 0 clamp(16px, 3vw, 48px); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+  .occ-about { -webkit-flex: 0 0 31%; flex: 0 0 31%; width: 31%; margin-right: 3%; text-align: left; }
+  .occ-main { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; }
+  .about-title { margin: 0; font-size: 26px; font-size: clamp(20px, 2.1vw, 32px); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.02em; color: #ffffff; }
+  .about-title:after { content: ""; display: block; width: 48px; height: 3px; margin-top: 14px; margin-top: clamp(10px, 1vw, 16px); background: #ff7a1f; }
+  .occ-about .about-text { max-width: none; margin: 18px 0 0; margin: clamp(12px, 1.3vw, 20px) 0 0; }
+  .occ-about .about-text p { margin: 0 0 12px; margin: 0 0 clamp(8px, 0.85vw, 14px); font-size: 15px; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.65; color: #d6d0c6; }
+  .occ-about .about-text p:last-child { margin-bottom: 0; }
+  .occ-grid { max-width: none; padding: 0; grid-gap: 16px; grid-gap: clamp(8px, 1.2vw, 18px); }
+  .occ-card { -webkit-justify-content: flex-start; justify-content: flex-start; border: 1px solid #2a2a2a; background: #0b0b0b; border-radius: 8px; border-radius: clamp(6px, 0.7vw, 10px); padding: 12px; padding: clamp(7px, 0.95vw, 14px); }
+  .occ-card h3 { margin: 0; font-size: 16px; font-size: clamp(9px, 1.35vw, 20px); }
+  .occ-card p { margin: 6px 0 0; margin: clamp(3px, 0.45vw, 7px) 0 0; max-width: none; font-size: 12px; font-size: clamp(7px, 0.95vw, 14px); line-height: 1.45; }
+  .occ-photo { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-top: 10px; margin-top: clamp(5px, 0.75vw, 12px); padding-bottom: 60%; border-radius: 5px; border-radius: clamp(4px, 0.45vw, 7px); }
+  .occ-card .btn-outline { margin-top: 10px; margin-top: clamp(5px, 0.75vw, 12px); padding: 6px 20px; padding: clamp(4px, 0.5vw, 8px) clamp(10px, 1.6vw, 26px); font-size: 10px; font-size: clamp(7px, 0.8vw, 12px); }
+  .occ-note { margin: 28px 0 0; margin: clamp(16px, 2.2vw, 34px) 0 0; font-size: 16px; font-size: clamp(13px, 1.2vw, 18px); }
+  /* narrower screens: About sits above the cards, and the cards use the full width */
+  @media (max-width: 900px) {
+    .occ-layout { display: block; }
+    .occ-about { width: auto; margin: 0 auto 24px; margin: 0 auto clamp(18px, 3.5vw, 32px); max-width: 680px; text-align: center; }
+    .about-title { font-size: 20px; font-size: clamp(13px, 2.7vw, 26px); }
+    .about-title:after { margin-left: auto; margin-right: auto; }
+    .occ-card h3 { font-size: 13px; font-size: clamp(9px, 1.9vw, 20px); }
+    .occ-card p { font-size: 10px; font-size: clamp(7px, 1.3vw, 14px); }
+    .occ-photo { margin-top: 8px; margin-top: clamp(5px, 1vw, 12px); }
+    .occ-card .btn-outline { margin-top: 8px; margin-top: clamp(5px, 1vw, 12px); font-size: 9px; font-size: clamp(7px, 1.2vw, 12px); }
+  }
+  /* ROOMIER PAGE: one even gap between every section (it scales with the screen), and a little more air inside the What we do cards */
+  .occ-band { padding-bottom: 0; }
+  #media, #gigs, #repertoire, #contact, #reviews { padding-top: 88px; padding-top: clamp(56px, 7.5vw, 116px); padding-bottom: 0; }
+  #reviews { padding-bottom: 88px; padding-bottom: clamp(56px, 7.5vw, 116px); }
+  #gigs .section-title, #repertoire .section-title, #reviews .section-title { margin-top: 0; }
+  .occ-grid { grid-gap: 22px; grid-gap: clamp(10px, 1.7vw, 26px); }
+  .occ-card { padding: 14px; padding: clamp(8px, 1.15vw, 17px); }
+  .occ-photo { padding-bottom: 54%; }
+  .occ-layout { -webkit-align-items: center; align-items: center; }
+  .occ-about { margin-right: 4%; -webkit-flex-basis: 30%; flex-basis: 30%; width: 30%; }
+  .occ-note { margin-top: 32px; margin-top: clamp(20px, 2.6vw, 40px); }
+  @media (max-width: 900px) { .occ-about { width: auto; margin-right: auto; } }
+  /* Wider event boxes so every description fits on two lines */
+  @media (min-width: 901px) { .occ-about { -webkit-flex-basis: 25%; flex-basis: 25%; width: 25%; margin-right: 3%; } }
+  .occ-grid { grid-gap: 8px; grid-gap: clamp(8px, 1.2vw, 18px); }
+  .occ-card { padding: 8px; padding: clamp(8px, 1vw, 14px); }
+  /* Encore badge: centred between the testimonials and the footer, slightly dimmed until hovered */
+  .encore-badge { padding: 40px 0 48px; padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 4.5vw, 64px); text-align: center; line-height: 0; }
+  #reviews + .encore-badge { padding-top: 0; }
+  .encore-badge a { display: inline-block; opacity: 0.85; -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease; transition: opacity 0.25s ease, transform 0.25s ease; }
+  .encore-badge a:hover, .encore-badge a:focus-visible { opacity: 1; -webkit-transform: translateY(-2px); transform: translateY(-2px); }
+  .encore-badge img { display: block; }
+  @media (max-width: 560px) { .encore-badge img { width: 80px !important; height: 80px !important; } }
+  #reviews { padding-bottom: 48px; padding-bottom: clamp(36px, 4.5vw, 64px); }
+</style>
+<style>
+  /* EPK-only additions, in the same style as the main site */
+  .epk-bios { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); grid-gap: 24px; text-align: left; }
+  .epk-bios .tile p { color: #d6d0c6; font-size: 17px; line-height: 1.75; margin: 0 0 16px; }
+  .epk-bios .tile p:last-child { margin-bottom: 0; }
+  .bio-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .copy { margin: 0; padding: 8px 16px; background: transparent; cursor: pointer; font-family: inherit; }
+  .copy.done { border-color: #ff7a1f; color: #ff7a1f; }
+  .epk-facts { margin-top: 24px; text-align: left; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .epk-bios { align-items: start; }
+  .hero-wrap .hero .big-date { margin-top: 0.12em; }
+  @media (max-width: 900px) { .epk-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .epk-facts { grid-template-columns: 1fr; } }
+  .epk-facts .tile { padding: 24px 24px; }
+  .epk-facts .tile p { color: #ffffff; font-size: 17px; margin-top: 8px; }
+  .epk-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 16px; grid-gap: clamp(8px, 1.2vw, 18px); max-width: 960px; margin: 0 auto; }
+  .epk-gallery .occ-photo { margin-top: 0; padding-bottom: 80%; }
+  .epk-btns { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 16px; }
+  .epk-btns .btn-small { margin-top: 0; }
+  .bandcamp-wrap { max-width: 860px; margin: 0 auto; }
+  .bandcamp-wrap iframe { display: block; border: 0; width: 100%; height: 120px; }
+  #bio .section-title, #livereel .section-title, #recorded .section-title, #photos .section-title { margin-top: 12px; }
+  #livereel, #recorded, #repertoire, #photos, #contact { border-top: 0; }
+  #bio { border-top: 0; padding-top: 72px; padding-top: clamp(40px, 6vw, 88px); }
+  #contact { padding-bottom: 88px; padding-bottom: clamp(56px, 7vw, 96px); }
+  @media (max-width: 800px) { .epk-bios { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .epk-gallery { grid-template-columns: 1fr; } .epk-btns .btn, .epk-btns .btn-small { width: 100%; text-align: center; } }
 </style>
 </head>
 <body>
-
-  <!-- TOP -->
-  <header class="top">
-    <img class="top-img" src="/images/hero-first.jpg" alt="">
-    <div class="top-shade" aria-hidden="true"></div>
-    <div class="wrap top-inner">
-      <div class="eyebrow">Electronic press kit</div>
-      <h1 class="display">CTRL ALT REPEAT</h1>
-      <p class="tagline">High-energy five-piece live band from Birmingham. Alt rock at the core, with indie, pop, funk and crowd favourites throughout.</p>
-      <nav class="jump" aria-label="On this page">
+  <!-- TOP: same photo hero as the main page -->
+  <div class="hero-wrap">
+  <div class="hero-slides" aria-hidden="true"><div class="hero-slide on" style="background-image: url('/images/hero-first.jpg');"><div class="hero-dim"></div></div></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div class="eyebrow">Electronic press kit</div>
+    <h1 class="big-date serif display">CTRL ALT REPEAT</h1>
+    <div class="sub">High-energy five-piece live band from Birmingham</div>
+    <div class="meta">Alt rock at the core, with indie, pop, funk and crowd favourites throughout.</div>
+  </div>
+  </div>
+  <!-- MENU, SOCIALS AND LOGO -->
+  <div class="nav">
+    <div class="nav-bar">
+      <nav class="nav-links" aria-label="Press kit">
         <a href="#bio">Bio</a>
         <a href="#livereel">Live reel</a>
         <a href="#recorded">Recording</a>
@@ -124,23 +388,31 @@
         <a href="#photos">Photos</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="social">
+      <a href="https://www.instagram.com/ctrlaltrepeatuk" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+      <a href="https://www.facebook.com/ctrlaltrepeatuk" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      <a href="https://www.tiktok.com/@ctrlaltrepeatuk" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a href="https://www.youtube.com/@CtrlAltRepeatUK" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
     </div>
-  </header>
-
+    <div class="nav-logo">
+      <a class="logo" href="/"><img src="/images/logo.png" alt="CTRL ALT REPEAT" width="560" height="560"></a>
+    </div>
+  </div>
   <!-- BIOS -->
-  <section class="sec" id="bio">
+  <div class="sec" id="bio">
     <div class="wrap">
-      <div class="eyebrow">About the band</div>
-      <h2>Biography</h2>
-      <div class="bio-grid">
-        <div class="bio">
-          <div class="bio-head"><div class="eyebrow">Short bio</div><button type="button" class="copy" data-copy="bio-short">Copy</button></div>
+      <div class="eyebrow">Electronic press kit</div>
+      <h2 class="section-title serif">Biography</h2>
+      <div class="epk-bios">
+        <div class="tile">
+          <div class="bio-head"><h3 class="serif">Short bio</h3><button type="button" class="btn-small copy" data-copy="bio-short">Copy</button></div>
           <div id="bio-short">
             <p>CTRL ALT REPEAT are a five-piece live band from Birmingham, built on alt rock and packed with indie, pop, funk and crowd favourites. Two guitars, bass, drums and a powerhouse male vocal deliver tight, high-energy sets that fill dancefloors at pubs, weddings, festivals and private events across the Midlands and nationwide.</p>
           </div>
         </div>
-        <div class="bio">
-          <div class="bio-head"><div class="eyebrow">Long bio</div><button type="button" class="copy" data-copy="bio-long">Copy</button></div>
+        <div class="tile">
+          <div class="bio-head"><h3 class="serif">Long bio</h3><button type="button" class="btn-small copy" data-copy="bio-long">Copy</button></div>
           <div id="bio-long">
             <p>CTRL ALT REPEAT are a five-piece live band from Birmingham who make every room feel like a headline show. Fronted by a male lead vocalist and driven by two guitars, bass and drums, the band have built their sound on alt rock, then thrown the doors open to indie anthems, pop hooks, funk grooves and the crowd favourites everybody knows every word to.</p>
             <p>The result is a set that hits hard and never lets up. Known for tight musicianship, big energy and a genuinely professional approach, CTRL ALT REPEAT play regularly across the Midlands, from packed pubs and bars in Birmingham, Staffordshire, Shropshire, Warwickshire and Worcestershire to festival stages, and travel nationwide for the right event.</p>
@@ -149,107 +421,114 @@
           </div>
         </div>
       </div>
-
-      <div class="facts" style="margin-top:40px">
-        <div class="fact"><div class="eyebrow">Based in</div><div>Birmingham, UK. Playing the Midlands and nationwide</div></div>
-        <div class="fact"><div class="eyebrow">Line-up</div><div>Five-piece: male lead vocals, two guitars, bass and drums</div></div>
-        <div class="fact"><div class="eyebrow">Genres</div><div>Alt rock, indie, pop, funk and crowd favourites</div></div>
-        <div class="fact"><div class="eyebrow">Available for</div><div>Pubs and bars, festivals, weddings, corporate and private events</div></div>
+      <div class="tiles epk-facts">
+        <div class="tile"><div class="eyebrow">Based in</div><p>Birmingham, UK. Playing the Midlands and nationwide</p></div>
+        <div class="tile"><div class="eyebrow">Line-up</div><p>Five-piece: male lead vocals, two guitars, bass and drums</p></div>
+        <div class="tile"><div class="eyebrow">Genres</div><p>Alt rock, indie, pop, funk and crowd favourites</p></div>
+        <div class="tile"><div class="eyebrow">Available for</div><p>Pubs and bars, festivals, weddings, corporate and private events</p></div>
       </div>
     </div>
-  </section>
-
+  </div>
   <!-- LIVE REEL -->
-  <section class="sec" id="livereel">
+  <div class="sec" id="livereel">
     <div class="wrap">
-      <div class="eyebrow">Watch</div>
-      <h2>Live reel</h2>
+      <h2 class="section-title serif">Live reel</h2>
       <div class="video-frame" id="video-frame">
         <a class="video-poster" id="video-poster" href="https://www.youtube.com/watch?v=b1JZzv71-yY" aria-label="Play the CTRL ALT REPEAT live reel"><img src="https://img.youtube.com/vi/b1JZzv71-yY/maxresdefault.jpg" alt=""><span class="video-play"></span></a>
       </div>
-      <p class="note">More live footage on <a href="https://www.youtube.com/@CtrlAltRepeatUK" target="_blank" rel="noopener">our YouTube channel</a>.</p>
+      <script>
+        (function () {
+          var f = document.getElementById('video-frame');
+          document.getElementById('video-poster').onclick = function (e) {
+            if (e && e.preventDefault) { e.preventDefault(); }
+            var i = document.createElement('iframe');
+            i.src = 'https://www.youtube.com/embed/b1JZzv71-yY?rel=0&autoplay=1';
+            i.title = 'CTRL ALT REPEAT live reel';
+            i.setAttribute('frameborder', '0');
+            i.setAttribute('allowfullscreen', '');
+            i.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            i.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            f.innerHTML = '';
+            f.appendChild(i);
+            return false;
+          };
+        })();
+      </script>
     </div>
-  </section>
-
+  </div>
   <!-- RECORDED TRACK -->
-  <section class="sec" id="recorded">
+  <div class="sec" id="recorded">
     <div class="wrap">
-      <div class="eyebrow">Studio recording</div>
-      <h2>Recorded track</h2>
-      <iframe style="border: 0; width: 100%; height: 120px; display: block;" src="https://bandcamp.com/EmbeddedPlayer/track=2507017524/size=large/bgcol=333333/linkcol=ff7a1f/tracklist=false/artwork=small/transparent=true/" seamless title="I Bet That You Look Good On The Dancefloor by CTRL ALT REPEAT on Bandcamp"><a href="https://ctrlaltrepeatuk.bandcamp.com/track/i-bet-that-you-look-good-on-the-dancefloor">I Bet That You Look Good On The Dancefloor by Arctic Monkeys, Ctrl Alt Repeat</a></iframe>
-      <p class="note">I Bet That You Look Good On The Dancefloor (Arctic Monkeys cover). <a href="https://ctrlaltrepeatuk.bandcamp.com/track/i-bet-that-you-look-good-on-the-dancefloor" target="_blank" rel="noopener">Listen on Bandcamp</a>.</p>
+      <h2 class="section-title serif">Recorded track</h2>
+      <div class="bandcamp-wrap"><iframe src="https://bandcamp.com/EmbeddedPlayer/track=2507017524/size=large/bgcol=333333/linkcol=ff7a1f/tracklist=false/artwork=small/transparent=true/" seamless title="I Bet That You Look Good On The Dancefloor by CTRL ALT REPEAT on Bandcamp"><a href="https://ctrlaltrepeatuk.bandcamp.com/track/i-bet-that-you-look-good-on-the-dancefloor">I Bet That You Look Good On The Dancefloor by Arctic Monkeys, Ctrl Alt Repeat</a></iframe></div>
+      <p class="note">I Bet That You Look Good On The Dancefloor (Arctic Monkeys cover). <a href="https://ctrlaltrepeatuk.bandcamp.com/track/i-bet-that-you-look-good-on-the-dancefloor" target="_blank" rel="noopener">Listen on Bandcamp</a></p>
     </div>
-  </section>
-
+  </div>
   <!-- REPERTOIRE -->
-  <section class="sec" id="repertoire">
+  <div class="sec" id="repertoire">
     <div class="wrap">
-      <div class="eyebrow">Listen</div>
-      <h2>Repertoire</h2>
-      <iframe style="border-radius:12px; display:block" src="https://open.spotify.com/embed/playlist/3LG5vSysbV6LDHvwgog7yk?utm_source=generator" width="100%" height="452" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CTRL ALT REPEAT repertoire on Spotify"></iframe>
-      <p class="note">A taste of the set. The repertoire is updated regularly and can be tailored to the event.</p>
+      <h2 class="section-title serif">Repertoire</h2>
+      <div class="spotify-wrap"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/3LG5vSysbV6LDHvwgog7yk?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="CTRL ALT REPEAT repertoire on Spotify"></iframe></div>
     </div>
-  </section>
-
+  </div>
   <!-- PHOTOS -->
-  <section class="sec" id="photos">
+  <div class="sec" id="photos">
     <div class="wrap">
-      <div class="eyebrow">Press photos</div>
-      <h2>Photos</h2>
-      <div class="gallery">
-        <figure><img src="/images/hero-first.jpg" alt="CTRL ALT REPEAT on stage in front of their neon logo" loading="lazy"></figure>
-        <figure><img src="/images/epk/live-stage.jpg" alt="CTRL ALT REPEAT playing a big stage to a crowd" loading="lazy"></figure>
-        <figure><img src="/images/epk/live-pub.jpg" alt="CTRL ALT REPEAT playing a packed pub" loading="lazy"></figure>
-        <figure><img src="/images/epk/live-crowd.jpg" alt="A crowd dancing to CTRL ALT REPEAT" loading="lazy"></figure>
+      <h2 class="section-title serif">Press photos</h2>
+      <div class="epk-gallery">
+        <div class="occ-photo"><img src="/images/hero-first.jpg" alt="CTRL ALT REPEAT on stage in front of their neon logo" loading="lazy"></div>
+        <div class="occ-photo"><img src="/images/epk/live-stage.jpg" alt="CTRL ALT REPEAT playing a big stage to a crowd" loading="lazy"></div>
+        <div class="occ-photo"><img src="/images/epk/live-pub.jpg" alt="CTRL ALT REPEAT playing a packed pub" loading="lazy"></div>
+        <div class="occ-photo"><img src="/images/epk/live-crowd.jpg" alt="A crowd dancing to CTRL ALT REPEAT" loading="lazy"></div>
       </div>
-      <div class="btns">
-        <a class="btn btn-orange" href="https://drive.google.com/drive/folders/1lTDwOKnmJKzvRuTFTyIJHphE9ikFA96p?usp=share_link" target="_blank" rel="noopener">Hi-res photos (print)</a>
-        <a class="btn btn-line" href="https://drive.google.com/drive/folders/1ImDntjrNYTbcZZWE7G1XHAuTcKr_H06S?usp=share_link" target="_blank" rel="noopener">Lo-res photos (web and social)</a>
-        <a class="btn btn-line" href="/images/logo.png" download="ctrl-alt-repeat-logo.png">Download logo</a>
+      <div class="epk-btns">
+        <a class="btn btn-orange" href="https://drive.google.com/drive/folders/1lTDwOKnmJKzvRuTFTyIJHphE9ikFA96p?usp=share_link" target="_blank" rel="noopener">Hi-res photos</a>
+        <a class="btn-small" href="https://drive.google.com/drive/folders/1ImDntjrNYTbcZZWE7G1XHAuTcKr_H06S?usp=share_link" target="_blank" rel="noopener">Lo-res photos</a>
+        <a class="btn-small" href="/images/logo.png" download="ctrl-alt-repeat-logo.png">Download logo</a>
       </div>
     </div>
-  </section>
-
+  </div>
   <!-- CONTACT -->
-  <section class="sec" id="contact">
+  <div class="sec" id="contact">
     <div class="wrap">
-      <div class="contact">
-        <div class="eyebrow">Bookings and press</div>
-        <h2>Get in touch</h2>
-        <a class="mail" href="mailto:contact@ctrlaltrepeat.co.uk">contact@ctrlaltrepeat.co.uk</a>
-        <div class="socials">
-          <a href="https://www.instagram.com/ctrlaltrepeatuk" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.facebook.com/ctrlaltrepeatuk" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.tiktok.com/@ctrlaltrepeatuk" target="_blank" rel="noopener">TikTok</a>
-          <a href="https://www.youtube.com/@CtrlAltRepeatUK" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://www.ctrlaltrepeat.co.uk/">Website</a>
+      <div class="contact-card">
+        <h2 class="section-title serif" style="margin-bottom:16px">Bookings and press</h2>
+        <p class="lead">For bookings, interviews or anything else you need for a listing, get in touch and we'll come back to you quickly.</p>
+        <div class="contact-row">
+          <div><div class="eyebrow">Email</div><a href="mailto:contact@ctrlaltrepeat.co.uk">contact@ctrlaltrepeat.co.uk</a></div>
+        </div>
+        <div class="contact-social">
+          <a href="https://www.instagram.com/ctrlaltrepeatuk" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+          <a href="https://www.facebook.com/ctrlaltrepeatuk" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+          <a href="https://www.tiktok.com/@ctrlaltrepeatuk" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a href="https://www.youtube.com/@CtrlAltRepeatUK" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
         </div>
       </div>
     </div>
-  </section>
-
-  <footer class="footer">
-    <a href="/" aria-label="CTRL ALT REPEAT home"><img src="/images/logo.png" alt="CTRL ALT REPEAT" width="64" height="64"></a>
-    <a href="/">ctrlaltrepeat.co.uk</a>
-  </footer>
-
+  </div>
+  <!-- FOOTER -->
+  <div class="footer">
+    <a class="footer-logo" href="/"><img src="/images/logo.png" alt="CTRL ALT REPEAT" width="96" height="96"></a>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/ctrlaltrepeatuk" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/ctrlaltrepeatuk" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@ctrlaltrepeatuk" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@CtrlAltRepeatUK" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
 <script>
-  // Live reel: load YouTube only when someone presses play.
-  (function () {
-    var f = document.getElementById('video-frame');
-    document.getElementById('video-poster').onclick = function (e) {
-      if (e && e.preventDefault) { e.preventDefault(); }
-      var i = document.createElement('iframe');
-      i.src = 'https://www.youtube.com/embed/b1JZzv71-yY?rel=0&autoplay=1';
-      i.title = 'CTRL ALT REPEAT live reel';
-      i.setAttribute('allowfullscreen', '');
-      i.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      i.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      f.innerHTML = '';
-      f.appendChild(i);
-      return false;
-    };
-  })();
+  function layoutNav() {
+    var bar = document.querySelector('.nav-bar');
+    if (!bar) { return; }
+    bar.classList.remove('stacked');
+    var links = bar.querySelector('.nav-links');
+    var social = bar.querySelector('.social');
+    if (social.offsetTop > links.offsetTop + 4) { bar.classList.add('stacked'); }
+  }
+  layoutNav();
+  window.addEventListener('resize', layoutNav);
+  window.addEventListener('load', layoutNav);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layoutNav); }
 
   // "Copy" buttons on the bios, so promoters can paste them straight into listings.
   (function () {
@@ -272,6 +551,61 @@
         }
       };
     }
+  })();
+</script>
+<script>
+  // Keeps the menu bar pinned to the top of the screen once you scroll past it.
+  (function () {
+    var bar = document.querySelector('.nav-bar');
+    if (!bar) { return; }
+    var spacer = document.createElement('div');
+    bar.parentNode.insertBefore(spacer, bar.nextSibling);
+    var top = 0;
+    function measure() {
+      if (bar.className.indexOf('fixed') === -1) {
+        top = bar.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop);
+      }
+    }
+    function update() {
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var isFixed = bar.className.indexOf('fixed') !== -1;
+      if (y >= top && !isFixed) {
+        spacer.style.height = bar.offsetHeight + 'px';
+        bar.className += ' fixed';
+      } else if (y < top && isFixed) {
+        bar.className = bar.className.replace(/\s*\bfixed\b/, '');
+        spacer.style.height = '0';
+      }
+    }
+    function refresh() {
+      var wasFixed = bar.className.indexOf('fixed') !== -1;
+      if (wasFixed) { bar.className = bar.className.replace(/\s*\bfixed\b/, ''); spacer.style.height = '0'; }
+      measure();
+      update();
+    }
+    // Menu links: scroll so the section's heading lands just below the pinned menu, however many lines the menu takes.
+    var navLinks = bar.querySelectorAll('.nav-links a');
+    for (var li = 0; li < navLinks.length; li++) {
+      navLinks[li].onclick = function (e) {
+        var target = document.getElementById(this.getAttribute('href').slice(1));
+        if (!target) { return true; }
+        if (e && e.preventDefault) { e.preventDefault(); }
+        var y = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop);
+        // the menu is shorter once pinned (the icons hide when it is stacked), so measure it in its pinned form
+        var h = bar.offsetHeight;
+        if (bar.className.indexOf('fixed') === -1) { bar.className += ' fixed'; h = bar.offsetHeight; bar.className = bar.className.replace(/\s*\bfixed\b/, ''); }
+        y = y - h - 8;
+        window.scrollTo(0, Math.max(0, Math.round(y)));
+        if (window.history && history.replaceState) { history.replaceState(null, '', this.getAttribute('href')); }
+        return false;
+      };
+    }
+    window.addEventListener('scroll', update);
+    window.addEventListener('resize', function () { setTimeout(refresh, 60); });
+    window.addEventListener('load', function () { setTimeout(refresh, 300); });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(refresh); }
+    measure();
+    update();
   })();
 </script>
 </body>
